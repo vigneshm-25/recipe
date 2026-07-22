@@ -1,0 +1,41 @@
+import matplotlib.pyplot as plt
+import cv2
+import numpy as np
+from tensorflow.keras.models import load_model
+
+model = load_model("camouflage_unet.h5")
+
+img_path = r"C:\Users\8vign\Downloads\COD10K_1000\images\COD10K-CAM-1-Aquatic-13-Pipefish-509.jpg"
+
+mask_path = r"C:\Users\8vign\Downloads\COD10K_1000\masks\COD10K-CAM-1-Aquatic-13-Pipefish-509.png"
+
+# image
+img = cv2.imread(img_path)
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+img_resized = cv2.resize(img, (256, 256))
+input_img = img_resized / 255.0
+input_img = np.expand_dims(input_img, axis=0)
+
+# prediction
+pred = model.predict(input_img)[0, :, :, 0]
+
+# ground truth
+gt = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
+gt = cv2.resize(gt, (256, 256))
+
+plt.figure(figsize=(15,5))
+
+plt.subplot(1,3,1)
+plt.imshow(img_resized)
+plt.title("Original")
+
+plt.subplot(1,3,2)
+plt.imshow(gt, cmap="gray")
+plt.title("Ground Truth")
+
+plt.subplot(1,3,3)
+plt.imshow(pred, cmap="gray")
+plt.title("Prediction")
+
+plt.show()

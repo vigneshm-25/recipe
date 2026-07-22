@@ -1,0 +1,9 @@
+path: C:/Users/8vign/Desktop/gen intel/target detection/marine surveillance/dataset_small
+
+train: images/train
+val: images/val
+
+nc: 1
+
+names:
+  0: ship

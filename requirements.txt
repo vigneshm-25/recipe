@@ -1,0 +1,15 @@
+tensorflow
+numpy
+opencv-python
+matplotlib
+scikit-learn
+tqdm
+Pillow
+opencv-python 
+numpy 
+tqdm 
+pyyaml
+ultralytics
+pandas
+streamlit
+matplotlib
